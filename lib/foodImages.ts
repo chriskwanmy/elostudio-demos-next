@@ -2,180 +2,190 @@
 // Categories are ordered from most-specific to least-specific
 
 const CATEGORIES: { name: string; keywords: string[]; ids: string[] }[] = [
-  // â”€â”€ Japanese: Sushi â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Japanese: Sushi ──────────────────────────────────────────────────────────
   {
-    name: "sushi",
-    keywords: ["sushi", "sashimi", "japanese sushi", "japanese izakaya", "sushi bento", "sushi platter", "salmon dragon roll", "salmon tuna"],
-    ids: ["1579871494447-9811cf80d66c", "1579027989536-b7b1f875659b"],
+    name: “sushi”,
+    keywords: [“sushi”, “sashimi”, “japanese sushi”, “japanese izakaya”, “sushi bento”, “sushi platter”, “salmon dragon roll”, “salmon tuna”],
+    ids: [“1579871494447-9811cf80d66c”, “1579027989536-b7b1f875659b”],
   },
-  // â”€â”€ Japanese: Ramen â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Japanese: Ramen ──────────────────────────────────────────────────────────
   {
-    name: "ramen",
-    keywords: ["ramen", "tonkotsu", "yakisoba", "japanese ramen", "japanese noodle", "japanese chicken katsu curry ramen"],
-    ids: ["1569718212165-3a8278d5f624"],
+    name: “ramen”,
+    keywords: [“ramen”, “tonkotsu”, “yakisoba”, “japanese ramen”, “japanese noodle”, “japanese chicken katsu curry ramen”],
+    ids: [“1569718212165-3a8278d5f624”],
   },
-  // â”€â”€ Japanese: Brunch / other â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Japanese: Brunch / other ─────────────────────────────────────────────────
   {
-    name: "japanese-other",
-    keywords: ["japanese brunch", "japanese fish and chips", "karaage", "matcha pancakes", "japanese"],
-    ids: ["1484723091739-30a097e8f929", "1579871494447-9811cf80d66c"],
+    name: “japanese-other”,
+    keywords: [“japanese brunch”, “japanese fish and chips”, “karaage”, “matcha pancakes”, “japanese”],
+    ids: [“1484723091739-30a097e8f929”, “1579871494447-9811cf80d66c”],
   },
-  // â”€â”€ Chinese: Dim Sum â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Chinese: BBQ / Roast (before dim-sum: “cantonese roast” must beat “cantonese”) ──
   {
-    name: "dim-sum",
-    keywords: ["dim sum", "bamboo steamer", "cantonese", "chinese claypot", "chinese wonton", "steamed bao", "chinese cantonese"],
-    ids: ["1563245372-f21724e3856d", "1512058564366-18510be2db19"],
+    name: “chinese-bbq”,
+    keywords: [“char siu”, “roast duck”, “chinese bbq”, “chinese barbecue”, “chinese roast”, “cantonese roast”],
+    ids: [“1544025162-d76694265947”, “1518492104633-130d0cc84637”],
   },
-  // â”€â”€ Chinese: BBQ / Roast â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Chinese: Dim Sum ─────────────────────────────────────────────────────────
   {
-    name: "chinese-bbq",
-    keywords: ["char siu", "roast duck", "chinese bbq", "chinese barbecue", "chinese roast", "cantonese roast"],
-    ids: ["1544025162-d76694265947", "1518492104633-130d0cc84637"],
+    name: “dim-sum”,
+    // removed bare “cantonese” – too generic, matched BBQ restaurants before chinese-bbq
+    keywords: [“dim sum”, “bamboo steamer”, “chinese claypot”, “chinese wonton”, “steamed bao”, “chinese cantonese”],
+    ids: [“1563245372-f21724e3856d”, “1512058564366-18510be2db19”],
   },
-  // â”€â”€ Chinese: Noodles / Rice / Stir Fry â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Chinese: Hot Pot ─────────────────────────────────────────────────────────
   {
-    name: "chinese-noodles",
-    keywords: ["noodle", "rice box", "wok", "stir fry", "asian noodle", "takeout", "congee", "ginger beef", "ginger chicken", "chinese food", "chinese ginger", "chinese skewers"],
+    name: “hot-pot”,
+    keywords: [“hot pot”, “sichuan”, “mala”, “beef slices broth”],
+    ids: [“1552611052-33e04de081de”, “1512058564366-18510be2db19”, “1569718212165-3a8278d5f624”],
+  },
+  // ── Korean (before chinese-noodles: “jjamppong”/”jjajangmyeon” must beat “noodle”) ──
+  {
+    name: “korean”,
+    keywords: [“korean”, “bibimbap”, “bulgogi”, “jjajangmyeon”, “jjamppong”, “katsu plate”, “korean black bean”, “korean spicy seafood”, “korean breakfast”, “korean brunch”],
+    ids: [“1552611052-33e04de081de”, “1547592180-85f173990554”, “1569718212165-3a8278d5f624”],
+  },
+  // ── Vietnamese: Pho (before chinese-noodles: “pho” must beat “noodle”) ───────
+  {
+    name: “pho”,
+    // removed bare “vietnamese” – too generic, matched bubble-tea shops; removed “vietnamese bubble tea” compound
+    keywords: [“pho”, “spring rolls”],
+    ids: [“1582878826629-29b7ad1cdc43”, “1569718212165-3a8278d5f624”],
+  },
+  // ── Thai (before chinese-noodles: “thai”/”pad thai” must beat “noodle”) ──────
+  {
+    name: “thai”,
+    keywords: [“thai”, “pad thai”],
+    ids: [“1559314809-0d155014e29e”, “1512058564366-18510be2db19”],
+  },
+  // ── Chinese: Noodles / Rice / Stir Fry ───────────────────────────────────────
+  {
+    name: “chinese-noodles”,
+    keywords: [“noodle”, “rice box”, “wok”, “stir fry”, “asian noodle”, “takeout”, “congee”, “ginger beef”, “ginger chicken”, “chinese food”, “chinese ginger”, “chinese skewers”],
     ids: [
-      "1512058564366-18510be2db19", // fried rice overhead (verified batch1 wok-box)
-      "1569718212165-3a8278d5f624", // ramen/noodle soup (verified batch1 taro-noodle)
-      "1563245372-f21724e3856d",    // dim sum steamer (verified batch1 aroma-dim-sum)
-      "1559314809-0d155014e29e",    // thai (verified batch1 rueon-thai)
-      "1582878826629-29b7ad1cdc43", // pho noodle bowl (verified batch1 pho restaurants)
-      "1544025162-d76694265947",    // asian BBQ/meat (verified batch1 addys/feng-kee)
+      “1512058564366-18510be2db19”,
+      “1569718212165-3a8278d5f624”,
+      “1563245372-f21724e3856d”,
+      “1559314809-0d155014e29e”,
+      “1582878826629-29b7ad1cdc43”,
+      “1544025162-d76694265947”,
     ],
   },
-  // â”€â”€ Chinese: Hot Pot â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Taiwanese ─────────────────────────────────────────────────────────────────
   {
-    name: "hot-pot",
-    keywords: ["hot pot", "sichuan", "mala", "beef slices broth"],
-    ids: ["1552611052-33e04de081de", "1512058564366-18510be2db19", "1569718212165-3a8278d5f624"],
+    name: “taiwanese”,
+    keywords: [“taiwanese”, “braised pork rice”],
+    ids: [“1553163147-622ab57be1c7”],
   },
-  // â”€â”€ Korean â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Indonesian / Malaysian ────────────────────────────────────────────────────
   {
-    name: "korean",
-    keywords: ["korean", "bibimbap", "bulgogi", "jjajangmyeon", "jjamppong", "katsu plate", "korean black bean", "korean spicy seafood", "korean breakfast", "korean brunch"],
-    ids: ["1552611052-33e04de081de", "1547592180-85f173990554", "1569718212165-3a8278d5f624"],
+    name: “se-asian”,
+    keywords: [“indonesian”, “rendang”, “malaysian”],
+    ids: [“1553163147-622ab57be1c7”, “1559314809-0d155014e29e”],
   },
-  // â”€â”€ Vietnamese: Pho â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Indian / South Asian ──────────────────────────────────────────────────────
   {
-    name: "pho",
-    keywords: ["pho", "vietnamese", "spring rolls", "vietnamese bubble tea"],
-    ids: ["1582878826629-29b7ad1cdc43", "1569718212165-3a8278d5f624"],
+    name: “indian”,
+    keywords: [“indian”, “butter chicken”, “naan”, “curry”, “chai”, “samosa”, “dosa”, “chai vegetarian”],
+    ids: [“1585937421612-70a008356fbe”, “1601050690597-df0568f70950”],
   },
-  // â”€â”€ Thai â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Middle Eastern / Mediterranean ───────────────────────────────────────────
   {
-    name: "thai",
-    keywords: ["thai", "pad thai"],
-    ids: ["1559314809-0d155014e29e", "1512058564366-18510be2db19"],
+    name: “middle-eastern”,
+    keywords: [“shawarma”, “donair”, “falafel”, “lebanese”, “mediterranean”, “middle eastern”, “kebab”, “kabob”, “mezze”],
+    ids: [“1529006557810-274b9b2fc783”, “1529193591184-b1d58069ecdd”],
   },
-  // â”€â”€ Taiwanese â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Filipino ──────────────────────────────────────────────────────────────────
   {
-    name: "taiwanese",
-    keywords: ["taiwanese", "braised pork rice"],
-    ids: ["1553163147-622ab57be1c7"],
+    name: “filipino”,
+    keywords: [“filipino”, “sisig”, “lechon”, “tapsilog”, “crispy pata”, “boodle feast”, “ube”, “lumpia”],
+    ids: [“1512058564366-18510be2db19”, “1504674900247-0877df9cc836”],
   },
-  // â”€â”€ Indonesian / Malaysian â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── African / Jamaican / Caribbean ───────────────────────────────────────────
   {
-    name: "se-asian",
-    keywords: ["indonesian", "rendang", "malaysian"],
-    ids: ["1553163147-622ab57be1c7", "1559314809-0d155014e29e"],
+    name: “african-caribbean”,
+    keywords: [“jamaican”, “jerk chicken”, “east african”, “kenyan”, “ethiopian”, “injera”, “kitfo”, “ugali”, “pilau”, “african bbq”],
+    ids: [“1532550907401-a500c9a57435”, “1553909489-cd47e0907980”, “1544025162-d76694265947”],
   },
-  // â”€â”€ Indian / South Asian â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Eastern European ──────────────────────────────────────────────────────────
   {
-    name: "indian",
-    keywords: ["indian", "butter chicken", "naan", "curry", "chai", "samosa", "dosa", "chai vegetarian"],
-    ids: ["1585937421612-70a008356fbe", "1601050690597-df0568f70950"],
+    name: “eastern-european”,
+    keywords: [“ukrainian”, “pierogi”, “borscht”, “cabbage roll”, “czech”, “schnitzel”, “goulash”, “hungarian”, “chimney cake”, “mennonite”],
+    ids: [“1556909212-d5b604d0c90d”, “1509440159596-0249088772ff”],
   },
-  // â”€â”€ Middle Eastern / Mediterranean â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Mexican ───────────────────────────────────────────────────────────────────
   {
-    name: "middle-eastern",
-    keywords: ["shawarma", "donair", "falafel", "lebanese", "mediterranean", "middle eastern", "kebab", "kabob", "mezze"],
-    ids: ["1529006557810-274b9b2fc783", "1529193591184-b1d58069ecdd"],
+    name: “mexican”,
+    keywords: [“mexican”, “tacos”, “taco”, “enchilada”, “burrito”, “al pastor”, “quesadilla”],
+    ids: [“1529193591184-b1d58069ecdd”, “1544025162-d76694265947”],
   },
-  // â”€â”€ Filipino â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Dessert / Ice Cream (before burger+bakery: “ice cream”/”sundae” must beat “milkshake”/”waffle”) ──
   {
-    name: "filipino",
-    keywords: ["filipino", "sisig", "lechon", "tapsilog", "crispy pata", "boodle feast", "ube", "lumpia"],
-    ids: ["1512058564366-18510be2db19", "1504674900247-0877df9cc836"],
+    name: “dessert”,
+    // removed bare “cake” – matched “pancakes” as substring, misclassifying brunch restaurants
+    // “milkshake” kept in burger only – ice cream shops match via “ice cream”/”sundae”
+    keywords: [“dessert”, “ice cream”, “hard ice cream”, “sundae”, “banana split”, “honey cake”, “birthday cake”, “waffle cone”],
+    ids: [“1559305616-3f99cd43e353”, “1488900128323-21503983a07e”],
   },
-  // â”€â”€ African / Jamaican / Caribbean â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Burger / Fast Food ────────────────────────────────────────────────────────
   {
-    name: "african-caribbean",
-    keywords: ["jamaican", "jerk chicken", "east african", "kenyan", "ethiopian", "injera", "kitfo", "ugali", "pilau", "african bbq"],
-    ids: ["1532550907401-a500c9a57435", "1553909489-cd47e0907980", "1544025162-d76694265947"],
+    name: “burger”,
+    keywords: [“burger”, “smash burger”, “drive-in”, “milkshake”, “loaded fries”],
+    ids: [“1568901346375-23c9450c58cd”, “1571091718767-18b5b1457add”, “1568605114967-8130f3a36994”],
   },
-  // â”€â”€ Eastern European â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Pizza ─────────────────────────────────────────────────────────────────────
   {
-    name: "eastern-european",
-    keywords: ["ukrainian", "pierogi", "borscht", "cabbage roll", "czech", "schnitzel", "goulash", "hungarian", "chimney cake", "mennonite"],
-    ids: ["1556909212-d5b604d0c90d", "1509440159596-0249088772ff"],
+    name: “pizza”,
+    keywords: [“pizza”, “detroit style pizza”, “roman style pizza”],
+    ids: [“1513104890138-7c749659a591”, “1574071318508-1cdbab80d002”],
   },
-  // â”€â”€ Burger / Fast Food â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Pub / Bar ─────────────────────────────────────────────────────────────────
   {
-    name: "burger",
-    keywords: ["burger", "smash burger", "drive-in", "milkshake", "loaded fries"],
-    ids: ["1568901346375-23c9450c58cd", "1571091718767-18b5b1457add", "1568605114967-8130f3a36994"],
+    name: “pub”,
+    keywords: [“pub”, “fish and chips”, “beer”, “ale”, “sports bar”, “karaoke”, “pub interior”],
+    ids: [“1517248135467-4c7edcad34c4”, “1514933651103-005eec06c04b”, “1555396273-367ea4eb4db5”],
   },
-  // â”€â”€ Pizza â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Bubble Tea / Boba ─────────────────────────────────────────────────────────
   {
-    name: "pizza",
-    keywords: ["pizza", "detroit style pizza", "roman style pizza"],
-    ids: ["1513104890138-7c749659a591", "1574071318508-1cdbab80d002"],
+    name: “bubble-tea”,
+    keywords: [“bubble tea”, “boba”, “milk tea”, “fruit tea”, “gelato”],
+    ids: [“1559305616-3f99cd43e353”, “1488900128323-21503983a07e”],
   },
-  // â”€â”€ Pub / Bar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Cafe / Coffee ─────────────────────────────────────────────────────────────
   {
-    name: "pub",
-    keywords: ["pub", "fish and chips", "beer", "ale", "sports bar", "karaoke", "pub interior"],
-    ids: ["1517248135467-4c7edcad34c4", "1514933651103-005eec06c04b", "1555396273-367ea4eb4db5"],
+    name: “cafe”,
+    keywords: [“cafe”, “coffee”, “latte”, “espresso”, “cinnamon bun”, “library”, “muffin”, “specialty coffee”, “strawberry croissant”, “cozy cafe”, “fireplace”, “frozen yogurt”],
+    ids: [“1554118811-1e0d58224f24”, “1517248135467-4c7edcad34c4”],
   },
-  // â”€â”€ Bubble Tea / Boba â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Bakery / Pastry ───────────────────────────────────────────────────────────
   {
-    name: "bubble-tea",
-    keywords: ["bubble tea", "boba", "milk tea", "fruit tea", "gelato"],
-    ids: ["1559305616-3f99cd43e353", "1488900128323-21503983a07e"],
+    name: “bakery”,
+    keywords: [“bakery”, “pastry”, “croissant”, “croffle”, “waffle”, “creampie”, “market stall”, “french pastries”, “artisan”],
+    ids: [“1555507036-ab1f4038808a”, “1509440159596-0249088772ff”],
   },
-  // â”€â”€ Cafe / Coffee â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Diner / Brunch ────────────────────────────────────────────────────────────
   {
-    name: "cafe",
-    keywords: ["cafe", "coffee", "latte", "espresso", "cinnamon bun", "library", "muffin", "specialty coffee", "strawberry croissant", "cozy cafe", "fireplace", "frozen yogurt"],
-    ids: ["1554118811-1e0d58224f24", "1517248135467-4c7edcad34c4"],
+    name: “brunch”,
+    keywords: [“diner”, “breakfast”, “eggs benedict”, “pancakes”, “french toast”, “brunch”, “homemade breakfast”],
+    ids: [“1484723091739-30a097e8f929”, “1579871494447-9811cf80d66c”],
   },
-  // â”€â”€ Bakery / Pastry â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Healthy / Smoothie ────────────────────────────────────────────────────────
   {
-    name: "bakery",
-    keywords: ["bakery", "pastry", "croissant", "croffle", "waffle", "creampie", "market stall", "french pastries", "artisan"],
-    ids: ["1555507036-ab1f4038808a", "1509440159596-0249088772ff"],
+    name: “healthy”,
+    keywords: [“smoothie”, “juice bar”, “healthy”, “protein”, “salad”],
+    ids: [“1512621776951-a57141f2eefd”, “1554118811-1e0d58224f24”],
   },
-  // â”€â”€ Dessert / Ice Cream â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Sandwich / Deli ───────────────────────────────────────────────────────────
   {
-    name: "dessert",
-    keywords: ["dessert", "ice cream", "hard ice cream", "sundae", "banana split", "cake", "honey cake", "birthday cake", "waffle cone", "gelato"],
-    ids: ["1559305616-3f99cd43e353", "1488900128323-21503983a07e"],
+    name: “sandwich”,
+    keywords: [“sandwich”, “deli counter”, “sub”],
+    ids: [“1509440159596-0249088772ff”, “1517248135467-4c7edcad34c4”],
   },
-  // â”€â”€ Diner / Brunch â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── BBQ / Grill (generic) ─────────────────────────────────────────────────────
   {
-    name: "brunch",
-    keywords: ["diner", "breakfast", "eggs benedict", "pancakes", "french toast", "brunch", "homemade breakfast"],
-    ids: ["1484723091739-30a097e8f929", "1579871494447-9811cf80d66c"],
-  },
-  // â”€â”€ Healthy / Smoothie â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-  {
-    name: "healthy",
-    keywords: ["smoothie", "juice bar", "healthy", "protein", "salad"],
-    ids: ["1512621776951-a57141f2eefd", "1554118811-1e0d58224f24"],
-  },
-  // â”€â”€ Sandwich / Deli â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-  {
-    name: "sandwich",
-    keywords: ["sandwich", "deli counter", "sub"],
-    ids: ["1509440159596-0249088772ff", "1517248135467-4c7edcad34c4"],
-  },
-  // â”€â”€ BBQ / Grill (generic) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-  {
-    name: "bbq",
-    keywords: ["bbq", "grill", "skewer", "grilled meat"],
-    ids: ["1544025162-d76694265947", "1529193591184-b1d58069ecdd", "1518492104633-130d0cc84637"],
+    name: “bbq”,
+    keywords: [“bbq”, “grill”, “skewer”, “grilled meat”],
+    ids: [“1544025162-d76694265947”, “1529193591184-b1d58069ecdd”, “1518492104633-130d0cc84637”],
   },
 ];
 
