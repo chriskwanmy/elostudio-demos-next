@@ -36,13 +36,20 @@ const CATEGORIES: { name: string; keywords: string[]; ids: string[] }[] = [
   {
     name: "chinese-noodles",
     keywords: ["noodle", "rice box", "wok", "stir fry", "asian noodle", "takeout", "congee", "ginger beef", "ginger chicken", "chinese food", "chinese ginger", "chinese skewers"],
-    ids: ["1552566626-52f8b828add9", "1512058564366-18510be2db19", "1569718212165-3a8278d5f624"],
+    ids: [
+      "1512058564366-18510be2db19", // fried rice overhead
+      "1569718212165-3a8278d5f624", // ramen/noodle soup
+      "1585032223064-b9d9b3263725", // chinese food
+      "1585032226651-759b368d7246", // wok box food
+      "1498654896293-37aacf113fd9", // rice bowl
+      "1546069901-ba9599a7e63c",    // asian bowl
+    ],
   },
   // ── Chinese: Hot Pot ─────────────────────────────────────────────────────
   {
     name: "hot-pot",
     keywords: ["hot pot", "sichuan", "mala", "beef slices broth"],
-    ids: ["1552611052-33e04de081de", "1552566626-52f8b828add9"],
+    ids: ["1552611052-33e04de081de", "1512058564366-18510be2db19", "1569718212165-3a8278d5f624"],
   },
   // ── Korean ───────────────────────────────────────────────────────────────
   {
@@ -196,6 +203,10 @@ export function foodImg(slug: string, index = 0, keywords = "", w = 1200, h = 80
     }
   }
 
-  const id = pool[slugHash(slug + "-" + index) % pool.length];
+  // index 0 (hero): hash-based so each restaurant gets its own consistent photo
+  // index > 0 (gallery): offset the hash by index so gallery photos cycle through the pool
+  const base = slugHash(slug) % pool.length;
+  const pos = index === 0 ? base : (base + index) % pool.length;
+  const id = pool[pos];
   return `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&auto=format&q=80`;
 }
