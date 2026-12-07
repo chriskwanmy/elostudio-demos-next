@@ -139,8 +139,8 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
           </nav>
           <div className={styles.navCta}>
             {restaurant.phone && (
-              <a className={styles.navPhone} href={phoneHref(restaurant.phone)}>
-                {maskPhone(restaurant.phone)}
+              <a className={`${styles.btn} ${styles.ghost}`} href={phoneHref(restaurant.phone)}>
+                Call
               </a>
             )}
             <a className={styles.btn} href="#reserve">

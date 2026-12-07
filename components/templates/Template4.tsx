@@ -211,8 +211,8 @@ export default function Template4({ restaurant }: { restaurant: Restaurant }) {
           </nav>
           <div className={styles.navCta}>
             {restaurant.phone && (
-              <a className={styles.navPhone} href={phoneTelHref}>
-                {phoneDisplay}
+              <a className={`${styles.btn} ${styles.ghost}`} href={phoneTelHref}>
+                Call
               </a>
             )}
             <a className={styles.btn} href="#order">
