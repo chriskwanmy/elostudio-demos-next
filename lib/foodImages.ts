@@ -37,12 +37,12 @@ const CATEGORIES: { name: string; keywords: string[]; ids: string[] }[] = [
     name: "chinese-noodles",
     keywords: ["noodle", "rice box", "wok", "stir fry", "asian noodle", "takeout", "congee", "ginger beef", "ginger chicken", "chinese food", "chinese ginger", "chinese skewers"],
     ids: [
-      "1512058564366-18510be2db19", // fried rice overhead
-      "1569718212165-3a8278d5f624", // ramen/noodle soup
-      "1585032223064-b9d9b3263725", // chinese food
-      "1585032226651-759b368d7246", // wok box food
-      "1498654896293-37aacf113fd9", // rice bowl
-      "1546069901-ba9599a7e63c",    // asian bowl
+      "1512058564366-18510be2db19", // fried rice overhead (verified batch1 wok-box)
+      "1569718212165-3a8278d5f624", // ramen/noodle soup (verified batch1 taro-noodle)
+      "1563245372-f21724e3856d",    // dim sum steamer (verified batch1 aroma-dim-sum)
+      "1559317277-e46be2e1330b",    // thai rice dish (verified batch1 bangkok-kitchen)
+      "1582878826629-29b7ad1cdc43", // pho noodle bowl (verified batch1 pho restaurants)
+      "1544025162-d76694265947",    // asian BBQ/meat (verified batch1 addys/feng-kee)
     ],
   },
   // ── Chinese: Hot Pot ─────────────────────────────────────────────────────
