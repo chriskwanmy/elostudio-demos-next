@@ -69,9 +69,7 @@ export default function Template1({ restaurant }: { restaurant: Restaurant }) {
     }
   };
 
-  const heroSrc = restaurant.hero_image_keywords
-    ? `https://loremflickr.com/800/600/${restaurant.hero_image_keywords}`
-    : "";
+  const heroSrc = `https://picsum.photos/seed/${restaurant.slug}/800/600`;
 
   const brandParts = restaurant.name.split(" ");
   const brandFirst = brandParts.slice(0, -1).join(" ") || restaurant.name;
@@ -344,3 +342,4 @@ export default function Template1({ restaurant }: { restaurant: Restaurant }) {
     </>
   );
 }
+

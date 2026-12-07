@@ -140,9 +140,7 @@ export default function Template4({ restaurant }: { restaurant: Restaurant }) {
       : `${restaurant.name} • ${restaurant.cuisine || "Great Food"} • Open Late •`;
 
   // Hero image
-  const heroSrc = `https://loremflickr.com/800/600/${
-    restaurant.hero_image_keywords || "restaurant,food"
-  }`;
+  const heroSrc = `https://picsum.photos/seed/${restaurant.slug}/800/600`;
 
   // Phone display
   const phoneDisplay = restaurant.phone ? maskPhone(restaurant.phone) : "";
@@ -357,9 +355,7 @@ export default function Template4({ restaurant }: { restaurant: Restaurant }) {
             <div className={`${styles.wrap} ${styles.aboutGrid}`}>
               <div ref={addRevealRef} className={styles.reveal}>
                 <img
-                  src={`https://loremflickr.com/800/600/${
-                    restaurant.hero_image_keywords || "restaurant,interior"
-                  }`}
+                  src={`https://picsum.photos/seed/${restaurant.slug}-2/800/600`}
                   alt={`${restaurant.name} interior`}
                   loading="lazy"
                 />
@@ -738,3 +734,4 @@ export default function Template4({ restaurant }: { restaurant: Restaurant }) {
     </div>
   );
 }
+
