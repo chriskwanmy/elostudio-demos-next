@@ -202,8 +202,8 @@ function slugHash(s: string): number {
   return h;
 }
 
-export function foodImg(slug: string, index = 0, keywords = "", w = 1200, h = 800): string {
-  const kw = keywords.toLowerCase();
+export function foodImg(slug: string, index = 0, keywords: string | string[] | null | undefined = "", w = 1200, h = 800): string {
+  const kw = (Array.isArray(keywords) ? keywords.join(" ") : keywords ?? "").toLowerCase();
   let pool = FALLBACK_IDS;
 
   for (const cat of CATEGORIES) {
