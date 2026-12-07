@@ -70,7 +70,7 @@ export default function Template2({ restaurant }: { restaurant: Restaurant }) {
     }
   };
 
-  const heroSrc = `${foodImg(restaurant.slug)}`;
+  const heroSrc = `${foodImg(restaurant.slug, 0, restaurant.hero_image_keywords ?? "")}`;
 
   const brandParts = restaurant.name.split(/(&|and)/i);
 
@@ -178,7 +178,7 @@ export default function Template2({ restaurant }: { restaurant: Restaurant }) {
           <div ref={addFadeRef} className={styles.fadeUp}>
             <div className={styles.fireImg}>
               <img
-                src={`${foodImg(restaurant.slug, 2)}`}
+                src={`${foodImg(restaurant.slug, 2, restaurant.hero_image_keywords ?? "")}`}
                 alt="Grilled food from the wood-fired grill"
                 loading="lazy"
               />
@@ -220,7 +220,7 @@ export default function Template2({ restaurant }: { restaurant: Restaurant }) {
 
           <div ref={addFadeRef} className={`${styles.menuFeature} ${styles.fadeUp}`}>
             <img
-              src={`${foodImg(restaurant.slug, 3)}`}
+              src={`${foodImg(restaurant.slug, 3, restaurant.hero_image_keywords ?? "")}`}
               alt="Featured dish"
               loading="lazy"
             />
@@ -265,7 +265,7 @@ export default function Template2({ restaurant }: { restaurant: Restaurant }) {
             {[...Array(6)].map((_, i) => (
               <figure key={i} ref={addFadeRef} className={styles.fadeUp}>
                 <img
-                  src={`${foodImg(restaurant.slug, i)}`}
+                  src={`${foodImg(restaurant.slug, i, restaurant.hero_image_keywords ?? "")}`}
                   alt={`${restaurant.name} gallery image ${i + 1}`}
                   loading="lazy"
                 />
@@ -508,5 +508,6 @@ export default function Template2({ restaurant }: { restaurant: Restaurant }) {
     </>
   );
 }
+
 
 

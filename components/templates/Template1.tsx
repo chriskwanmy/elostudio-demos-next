@@ -70,7 +70,7 @@ export default function Template1({ restaurant }: { restaurant: Restaurant }) {
     }
   };
 
-  const heroSrc = `${foodImg(restaurant.slug)}`;
+  const heroSrc = `${foodImg(restaurant.slug, 0, restaurant.hero_image_keywords ?? "")}`;
 
   const brandParts = restaurant.name.split(" ");
   const brandFirst = brandParts.slice(0, -1).join(" ") || restaurant.name;
@@ -343,5 +343,6 @@ export default function Template1({ restaurant }: { restaurant: Restaurant }) {
     </>
   );
 }
+
 
 

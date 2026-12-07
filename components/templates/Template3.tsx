@@ -72,7 +72,7 @@ export default function Template3({ restaurant }: { restaurant: Restaurant }) {
     }
   };
 
-  const heroImageUrl = `${foodImg(restaurant.slug)}`;
+  const heroImageUrl = `${foodImg(restaurant.slug, 0, restaurant.hero_image_keywords ?? "")}`;
 
   const todayHours = (() => {
     if (!restaurant.hours) return null;
@@ -185,7 +185,7 @@ export default function Template3({ restaurant }: { restaurant: Restaurant }) {
               <div className={styles.storyGrid}>
                 <figure ref={addRevealRef} className={`${styles.storyImg} ${styles.reveal}`}>
                   <img
-                    src={`${foodImg(restaurant.slug, 2)}`}
+                    src={`${foodImg(restaurant.slug, 2, restaurant.hero_image_keywords ?? "")}`}
                     alt="Interior"
                     loading="lazy"
                   />
@@ -265,7 +265,7 @@ export default function Template3({ restaurant }: { restaurant: Restaurant }) {
               {[0, 1, 2, 3, 4].map((i) => (
                 <figure key={i} ref={addRevealRef} className={styles.reveal}>
                   <img
-                    src={`${foodImg(restaurant.slug, i)}`}
+                    src={`${foodImg(restaurant.slug, i, restaurant.hero_image_keywords ?? "")}`}
                     alt={`${restaurant.name} — photo ${i + 1}`}
                     loading="lazy"
                   />
@@ -296,7 +296,7 @@ export default function Template3({ restaurant }: { restaurant: Restaurant }) {
               </div>
               <figure ref={addRevealRef} className={`${styles.shopImg} ${styles.reveal}`}>
                 <img
-                  src={`${foodImg(restaurant.slug, 3)}`}
+                  src={`${foodImg(restaurant.slug, 3, restaurant.hero_image_keywords ?? "")}`}
                   alt="Dining"
                   loading="lazy"
                 />
@@ -474,5 +474,6 @@ export default function Template3({ restaurant }: { restaurant: Restaurant }) {
     </div>
   );
 }
+
 
 

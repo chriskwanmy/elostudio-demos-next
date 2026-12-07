@@ -141,7 +141,7 @@ export default function Template4({ restaurant }: { restaurant: Restaurant }) {
       : `${restaurant.name} • ${restaurant.cuisine || "Great Food"} • Open Late •`;
 
   // Hero image
-  const heroSrc = `${foodImg(restaurant.slug)}`;
+  const heroSrc = `${foodImg(restaurant.slug, 0, restaurant.hero_image_keywords ?? "")}`;
 
   // Phone display
   const phoneDisplay = restaurant.phone ? maskPhone(restaurant.phone) : "";
@@ -356,7 +356,7 @@ export default function Template4({ restaurant }: { restaurant: Restaurant }) {
             <div className={`${styles.wrap} ${styles.aboutGrid}`}>
               <div ref={addRevealRef} className={styles.reveal}>
                 <img
-                  src={`${foodImg(restaurant.slug, 2)}`}
+                  src={`${foodImg(restaurant.slug, 2, restaurant.hero_image_keywords ?? "")}`}
                   alt={`${restaurant.name} interior`}
                   loading="lazy"
                 />
@@ -735,5 +735,6 @@ export default function Template4({ restaurant }: { restaurant: Restaurant }) {
     </div>
   );
 }
+
 
 

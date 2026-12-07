@@ -98,7 +98,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
     setOpenFaq(openFaq === index ? null : index);
   };
 
-  const heroSrc = `${foodImg(restaurant.slug)}`;
+  const heroSrc = `${foodImg(restaurant.slug, 0, restaurant.hero_image_keywords ?? "")}`;
   const nameParts = restaurant.name.split(" ");
   const brandFirst = nameParts.slice(0, -1).join(" ");
   const brandLast = nameParts[nameParts.length - 1];
@@ -324,7 +324,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
           <div className={`${styles.wrap} ${styles.storyGrid}`}>
             <div className={`${styles.storyImg} ${styles.reveal}`}>
               <img
-                src={`${foodImg(restaurant.slug, 2)}`}
+                src={`${foodImg(restaurant.slug, 2, restaurant.hero_image_keywords ?? "")}`}
                 alt={`${restaurant.name} interior`}
                 loading="lazy"
               />
@@ -370,7 +370,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <figure key={i} className={styles.reveal}>
                 <img
-                  src={`${foodImg(restaurant.slug, i)}`}
+                  src={`${foodImg(restaurant.slug, i, restaurant.hero_image_keywords ?? "")}`}
                   alt={`${restaurant.name} gallery image ${i}`}
                   loading="lazy"
                 />
@@ -598,5 +598,6 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
     </div>
   );
 }
+
 
 
