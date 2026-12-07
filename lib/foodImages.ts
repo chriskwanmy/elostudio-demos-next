@@ -62,13 +62,13 @@ const CATEGORIES: { name: string; keywords: string[]; ids: string[] }[] = [
   {
     name: “chinese-noodles”,
     keywords: [“noodle”, “rice box”, “wok”, “stir fry”, “asian noodle”, “takeout”, “congee”, “ginger beef”, “ginger chicken”, “chinese food”, “chinese ginger”, “chinese skewers”],
+    // removed 1544025162 (BBQ ribs) – belongs only in chinese-bbq/bbq; caused wok-box-creekside to show steak
     ids: [
       “1512058564366-18510be2db19”,
       “1569718212165-3a8278d5f624”,
       “1563245372-f21724e3856d”,
       “1559314809-0d155014e29e”,
       “1582878826629-29b7ad1cdc43”,
-      “1544025162-d76694265947”,
     ],
   },
   // ── Taiwanese ─────────────────────────────────────────────────────────────────

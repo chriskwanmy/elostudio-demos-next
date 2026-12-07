@@ -113,7 +113,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
           <a href="#top" className={styles.brand}>
             {brandFirst} <span>{brandLast}</span>
             <small>
-              {restaurant.cuisine || "Fine Dining"} Â·{" "}
+              {restaurant.cuisine || "Fine Dining"} ·{" "}
               {restaurant.address?.split(",").pop()?.trim() || ""}
             </small>
           </a>
@@ -201,7 +201,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
         </div>
         <div className={`${styles.wrap} ${styles.heroInner}`}>
           <p className={`${styles.eyebrow} ${styles.reveal}`}>
-            {restaurant.cuisine || "Fine Dining"} Â·{" "}
+            {restaurant.cuisine || "Fine Dining"} ·{" "}
             {restaurant.address?.split(",").pop()?.trim() || ""}
           </p>
           <h1 className={styles.reveal}>
@@ -237,12 +237,12 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
             {restaurant.hours && Object.keys(restaurant.hours).length > 0 && (
               <span>
                 <b>{Object.keys(restaurant.hours)[0]} â€“ {Object.keys(restaurant.hours)[1] || ""}</b>{" "}
-                Â· {Object.values(restaurant.hours)[0] || ""}
+                · {Object.values(restaurant.hours)[0] || ""}
               </span>
             )}
             {restaurant.address && (
               <span>
-                <b>{restaurant.address.split(",")[0]}</b> Â·{" "}
+                <b>{restaurant.address.split(",")[0]}</b> ·{" "}
                 {restaurant.address.split(",").slice(1).join(",").trim()}
               </span>
             )}
@@ -540,7 +540,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
                 {brandFirst} <span>{brandLast}</span>
               </p>
               <p style={{ marginTop: "1rem" }}>
-                {restaurant.cuisine && <>Fine dining Â· {restaurant.address?.split(",").pop()?.trim()}</>}
+                {restaurant.cuisine && <>Fine dining · {restaurant.address?.split(",").pop()?.trim()}</>}
               </p>
             </div>
             <div>
@@ -598,6 +598,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
     </div>
   );
 }
+
 
 
 
