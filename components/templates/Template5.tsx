@@ -236,7 +236,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
           <div className={`${styles.heroMeta} ${styles.reveal}`}>
             {restaurant.hours && Object.keys(restaurant.hours).length > 0 && (
               <span>
-                <b>{Object.keys(restaurant.hours)[0]} â€“ {Object.keys(restaurant.hours)[1] || ""}</b>{" "}
+                <b>{Object.keys(restaurant.hours)[0]} â€" {Object.keys(restaurant.hours)[1] || ""}</b>{" "}
                 · {Object.values(restaurant.hours)[0] || ""}
               </span>
             )}
@@ -522,7 +522,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
           ) : (
             <div className={`${styles.formConfirm} ${styles.reveal}`} role="status">
               <h3>Request received.</h3>
-              <p>Thank you â€” your table request has been noted. Our team will confirm by phone within one business day.</p>
+              <p>Thank you â€" your table request has been noted. Our team will confirm by phone within one business day.</p>
               <p style={{ marginTop: "0.8rem" }}>
                 Reference: <span className={styles.ref}>{confirmRef}</span>
               </p>
@@ -578,7 +578,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
             </div>
           </div>
           <p className={styles.footDisclaimer}>
-            Concept demo website prepared by Elo Studio â€” not the restaurant&apos;s official site. Prices and hours are to be confirmed with the restaurant.
+            Concept demo website prepared by Elo Studio â€" not the restaurant&apos;s official site. Prices and hours are to be confirmed with the restaurant.
           </p>
         </div>
       </footer>
