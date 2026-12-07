@@ -107,13 +107,8 @@ export default function Template1({ restaurant }: { restaurant: Restaurant }) {
             <a href="#visit" onClick={() => setNavOpen(false)}>Hours &amp; Location</a>
           </nav>
           {restaurant.phone && (
-            <a className={styles.headPhone} href={phoneHref(restaurant.phone)}>
-              {maskPhone(restaurant.phone)}
-            </a>
-          )}
-          {restaurant.phone && (
             <a className={`${styles.btn} ${styles.headOrder}`} href={phoneHref(restaurant.phone)}>
-              Order Now
+              Call
             </a>
           )}
         </div>
