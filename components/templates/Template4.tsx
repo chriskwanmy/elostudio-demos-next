@@ -166,7 +166,8 @@ export default function Template4({ restaurant }: { restaurant: Restaurant }) {
   --muted:#9d9484;
   --line:rgba(245,239,230,.14);
   --radius:4px;
-}` }} />
+}
+body{color:#f5efe6;background:#141210;}` }} />
       {/* Google Fonts */}
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
