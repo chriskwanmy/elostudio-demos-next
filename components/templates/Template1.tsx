@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import styles from "./Template1.module.css";
 import { maskPhone, maskEmail, phoneHref } from "@/lib/restaurants";
+import { foodImg } from "@/lib/foodImages";
 
 interface MenuItem {
   name: string;
@@ -69,7 +70,7 @@ export default function Template1({ restaurant }: { restaurant: Restaurant }) {
     }
   };
 
-  const heroSrc = `https://picsum.photos/seed/${restaurant.slug}/800/600`;
+  const heroSrc = `${foodImg(restaurant.slug)}`;
 
   const brandParts = restaurant.name.split(" ");
   const brandFirst = brandParts.slice(0, -1).join(" ") || restaurant.name;
@@ -342,4 +343,5 @@ export default function Template1({ restaurant }: { restaurant: Restaurant }) {
     </>
   );
 }
+
 

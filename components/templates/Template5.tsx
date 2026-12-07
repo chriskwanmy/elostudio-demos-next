@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, FormEvent } from "react";
 import styles from "./Template5.module.css";
 import { maskPhone, maskEmail, phoneHref } from "@/lib/restaurants";
+import { foodImg } from "@/lib/foodImages";
 
 interface MenuItem {
   name: string;
@@ -97,7 +98,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
     setOpenFaq(openFaq === index ? null : index);
   };
 
-  const heroSrc = `https://picsum.photos/seed/${restaurant.slug}/800/600`;
+  const heroSrc = `${foodImg(restaurant.slug)}`;
   const nameParts = restaurant.name.split(" ");
   const brandFirst = nameParts.slice(0, -1).join(" ");
   const brandLast = nameParts[nameParts.length - 1];
@@ -323,7 +324,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
           <div className={`${styles.wrap} ${styles.storyGrid}`}>
             <div className={`${styles.storyImg} ${styles.reveal}`}>
               <img
-                src={`https://picsum.photos/seed/${restaurant.slug}-2/800/600`}
+                src={`${foodImg(restaurant.slug, 2)}`}
                 alt={`${restaurant.name} interior`}
                 loading="lazy"
               />
@@ -369,7 +370,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <figure key={i} className={styles.reveal}>
                 <img
-                  src={`https://picsum.photos/seed/${restaurant.slug}-${i}/800/600`}
+                  src={`${foodImg(restaurant.slug, i)}`}
                   alt={`${restaurant.name} gallery image ${i}`}
                   loading="lazy"
                 />
@@ -597,4 +598,5 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
     </div>
   );
 }
+
 

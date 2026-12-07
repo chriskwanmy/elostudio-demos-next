@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import styles from "./Template3.module.css";
 import { maskPhone, maskEmail, phoneHref } from "@/lib/restaurants";
+import { foodImg } from "@/lib/foodImages";
 
 interface MenuItem {
   name: string;
@@ -71,7 +72,7 @@ export default function Template3({ restaurant }: { restaurant: Restaurant }) {
     }
   };
 
-  const heroImageUrl = `https://picsum.photos/seed/${restaurant.slug}/800/600`;
+  const heroImageUrl = `${foodImg(restaurant.slug)}`;
 
   const todayHours = (() => {
     if (!restaurant.hours) return null;
@@ -184,7 +185,7 @@ export default function Template3({ restaurant }: { restaurant: Restaurant }) {
               <div className={styles.storyGrid}>
                 <figure ref={addRevealRef} className={`${styles.storyImg} ${styles.reveal}`}>
                   <img
-                    src={`https://picsum.photos/seed/${restaurant.slug}-2/800/600`}
+                    src={`${foodImg(restaurant.slug, 2)}`}
                     alt="Interior"
                     loading="lazy"
                   />
@@ -264,7 +265,7 @@ export default function Template3({ restaurant }: { restaurant: Restaurant }) {
               {[0, 1, 2, 3, 4].map((i) => (
                 <figure key={i} ref={addRevealRef} className={styles.reveal}>
                   <img
-                    src={`https://picsum.photos/seed/${restaurant.slug}-${i}/800/600`}
+                    src={`${foodImg(restaurant.slug, i)}`}
                     alt={`${restaurant.name} — photo ${i + 1}`}
                     loading="lazy"
                   />
@@ -295,7 +296,7 @@ export default function Template3({ restaurant }: { restaurant: Restaurant }) {
               </div>
               <figure ref={addRevealRef} className={`${styles.shopImg} ${styles.reveal}`}>
                 <img
-                  src={`https://picsum.photos/seed/${restaurant.slug}-3/800/600`}
+                  src={`${foodImg(restaurant.slug, 3)}`}
                   alt="Dining"
                   loading="lazy"
                 />
@@ -473,4 +474,5 @@ export default function Template3({ restaurant }: { restaurant: Restaurant }) {
     </div>
   );
 }
+
 

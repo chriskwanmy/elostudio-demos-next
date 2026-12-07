@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import styles from "./Template4.module.css";
 import { maskPhone, maskEmail, phoneHref } from "@/lib/restaurants";
+import { foodImg } from "@/lib/foodImages";
 
 interface MenuItem {
   name: string;
@@ -140,7 +141,7 @@ export default function Template4({ restaurant }: { restaurant: Restaurant }) {
       : `${restaurant.name} • ${restaurant.cuisine || "Great Food"} • Open Late •`;
 
   // Hero image
-  const heroSrc = `https://picsum.photos/seed/${restaurant.slug}/800/600`;
+  const heroSrc = `${foodImg(restaurant.slug)}`;
 
   // Phone display
   const phoneDisplay = restaurant.phone ? maskPhone(restaurant.phone) : "";
@@ -355,7 +356,7 @@ export default function Template4({ restaurant }: { restaurant: Restaurant }) {
             <div className={`${styles.wrap} ${styles.aboutGrid}`}>
               <div ref={addRevealRef} className={styles.reveal}>
                 <img
-                  src={`https://picsum.photos/seed/${restaurant.slug}-2/800/600`}
+                  src={`${foodImg(restaurant.slug, 2)}`}
                   alt={`${restaurant.name} interior`}
                   loading="lazy"
                 />
@@ -734,4 +735,5 @@ export default function Template4({ restaurant }: { restaurant: Restaurant }) {
     </div>
   );
 }
+
 

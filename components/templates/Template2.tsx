@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import styles from "./Template2.module.css";
 import { maskPhone, maskEmail, phoneHref } from "@/lib/restaurants";
+import { foodImg } from "@/lib/foodImages";
 
 interface MenuItem {
   name: string;
@@ -69,7 +70,7 @@ export default function Template2({ restaurant }: { restaurant: Restaurant }) {
     }
   };
 
-  const heroSrc = `https://picsum.photos/seed/${restaurant.slug}/800/600`;
+  const heroSrc = `${foodImg(restaurant.slug)}`;
 
   const brandParts = restaurant.name.split(/(&|and)/i);
 
@@ -177,7 +178,7 @@ export default function Template2({ restaurant }: { restaurant: Restaurant }) {
           <div ref={addFadeRef} className={styles.fadeUp}>
             <div className={styles.fireImg}>
               <img
-                src={`https://picsum.photos/seed/${restaurant.slug}-2/800/600`}
+                src={`${foodImg(restaurant.slug, 2)}`}
                 alt="Grilled food from the wood-fired grill"
                 loading="lazy"
               />
@@ -219,7 +220,7 @@ export default function Template2({ restaurant }: { restaurant: Restaurant }) {
 
           <div ref={addFadeRef} className={`${styles.menuFeature} ${styles.fadeUp}`}>
             <img
-              src={`https://picsum.photos/seed/${restaurant.slug}-3/800/600`}
+              src={`${foodImg(restaurant.slug, 3)}`}
               alt="Featured dish"
               loading="lazy"
             />
@@ -264,7 +265,7 @@ export default function Template2({ restaurant }: { restaurant: Restaurant }) {
             {[...Array(6)].map((_, i) => (
               <figure key={i} ref={addFadeRef} className={styles.fadeUp}>
                 <img
-                  src={`https://picsum.photos/seed/${restaurant.slug}-${i}/800/600`}
+                  src={`${foodImg(restaurant.slug, i)}`}
                   alt={`${restaurant.name} gallery image ${i + 1}`}
                   loading="lazy"
                 />
@@ -507,4 +508,5 @@ export default function Template2({ restaurant }: { restaurant: Restaurant }) {
     </>
   );
 }
+
 
