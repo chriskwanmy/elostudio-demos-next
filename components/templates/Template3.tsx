@@ -72,8 +72,8 @@ export default function Template3({ restaurant }: { restaurant: Restaurant }) {
   };
 
   const heroImageUrl = restaurant.hero_image_keywords
-    ? `https://source.unsplash.com/featured/800x600/?${restaurant.hero_image_keywords}`
-    : "https://source.unsplash.com/featured/800x600/?bakery";
+    ? `https://loremflickr.com/800/600/${restaurant.hero_image_keywords}`
+    : "https://loremflickr.com/800/600/bakery";
 
   const todayHours = (() => {
     if (!restaurant.hours) return null;
@@ -186,7 +186,7 @@ export default function Template3({ restaurant }: { restaurant: Restaurant }) {
               <div className={styles.storyGrid}>
                 <figure ref={addRevealRef} className={`${styles.storyImg} ${styles.reveal}`}>
                   <img
-                    src={`https://source.unsplash.com/featured/800x600/?${restaurant.hero_image_keywords || "restaurant interior"}`}
+                    src={`https://loremflickr.com/800/600/${restaurant.hero_image_keywords || "restaurant interior"}`}
                     alt="Interior"
                     loading="lazy"
                   />
@@ -266,7 +266,7 @@ export default function Template3({ restaurant }: { restaurant: Restaurant }) {
               {[0, 1, 2, 3, 4].map((i) => (
                 <figure key={i} ref={addRevealRef} className={styles.reveal}>
                   <img
-                    src={`https://source.unsplash.com/featured/800x600/?${restaurant.hero_image_keywords || "food"}&sig=${i}`}
+                    src={`https://loremflickr.com/800/600/${restaurant.hero_image_keywords || "food"}?lock=${i}`}
                     alt={`${restaurant.name} — photo ${i + 1}`}
                     loading="lazy"
                   />
@@ -297,7 +297,7 @@ export default function Template3({ restaurant }: { restaurant: Restaurant }) {
               </div>
               <figure ref={addRevealRef} className={`${styles.shopImg} ${styles.reveal}`}>
                 <img
-                  src={`https://source.unsplash.com/featured/800x600/?${restaurant.hero_image_keywords || "dining"}`}
+                  src={`https://loremflickr.com/800/600/${restaurant.hero_image_keywords || "dining"}`}
                   alt="Dining"
                   loading="lazy"
                 />

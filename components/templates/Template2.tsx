@@ -70,8 +70,8 @@ export default function Template2({ restaurant }: { restaurant: Restaurant }) {
   };
 
   const heroSrc = restaurant.hero_image_keywords
-    ? `https://source.unsplash.com/featured/800x600/?${restaurant.hero_image_keywords}`
-    : "https://source.unsplash.com/featured/800x600/?restaurant";
+    ? `https://loremflickr.com/800/600/${restaurant.hero_image_keywords}`
+    : "https://loremflickr.com/800/600/restaurant";
 
   const brandParts = restaurant.name.split(/(&|and)/i);
 
@@ -179,7 +179,7 @@ export default function Template2({ restaurant }: { restaurant: Restaurant }) {
           <div ref={addFadeRef} className={styles.fadeUp}>
             <div className={styles.fireImg}>
               <img
-                src={`https://source.unsplash.com/featured/800x600/?${restaurant.hero_image_keywords || "grill"}`}
+                src={`https://loremflickr.com/800/600/${restaurant.hero_image_keywords || "grill"}`}
                 alt="Grilled food from the wood-fired grill"
                 loading="lazy"
               />
@@ -221,7 +221,7 @@ export default function Template2({ restaurant }: { restaurant: Restaurant }) {
 
           <div ref={addFadeRef} className={`${styles.menuFeature} ${styles.fadeUp}`}>
             <img
-              src={`https://source.unsplash.com/featured/800x600/?${restaurant.hero_image_keywords || "pizza"}`}
+              src={`https://loremflickr.com/800/600/${restaurant.hero_image_keywords || "pizza"}`}
               alt="Featured dish"
               loading="lazy"
             />
@@ -266,7 +266,7 @@ export default function Template2({ restaurant }: { restaurant: Restaurant }) {
             {[...Array(6)].map((_, i) => (
               <figure key={i} ref={addFadeRef} className={styles.fadeUp}>
                 <img
-                  src={`https://source.unsplash.com/featured/800x600/?${restaurant.hero_image_keywords || "food"}&sig=${i}`}
+                  src={`https://loremflickr.com/800/600/${restaurant.hero_image_keywords || "food"}?lock=${i}`}
                   alt={`${restaurant.name} gallery image ${i + 1}`}
                   loading="lazy"
                 />

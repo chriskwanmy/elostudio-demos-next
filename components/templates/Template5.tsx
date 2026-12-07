@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useRef, FormEvent } from "react";
 import styles from "./Template5.module.css";
@@ -97,7 +97,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
     setOpenFaq(openFaq === index ? null : index);
   };
 
-  const heroSrc = `https://source.unsplash.com/featured/800x600/?${restaurant.hero_image_keywords || "fine-dining"}`;
+  const heroSrc = `https://loremflickr.com/800/600/${restaurant.hero_image_keywords || "fine-dining"}`;
   const nameParts = restaurant.name.split(" ");
   const brandFirst = nameParts.slice(0, -1).join(" ");
   const brandLast = nameParts[nameParts.length - 1];
@@ -112,7 +112,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
           <a href="#top" className={styles.brand}>
             {brandFirst} <span>{brandLast}</span>
             <small>
-              {restaurant.cuisine || "Fine Dining"} ·{" "}
+              {restaurant.cuisine || "Fine Dining"} Â·{" "}
               {restaurant.address?.split(",").pop()?.trim() || ""}
             </small>
           </a>
@@ -200,7 +200,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
         </div>
         <div className={`${styles.wrap} ${styles.heroInner}`}>
           <p className={`${styles.eyebrow} ${styles.reveal}`}>
-            {restaurant.cuisine || "Fine Dining"} ·{" "}
+            {restaurant.cuisine || "Fine Dining"} Â·{" "}
             {restaurant.address?.split(",").pop()?.trim() || ""}
           </p>
           <h1 className={styles.reveal}>
@@ -235,13 +235,13 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
           <div className={`${styles.heroMeta} ${styles.reveal}`}>
             {restaurant.hours && Object.keys(restaurant.hours).length > 0 && (
               <span>
-                <b>{Object.keys(restaurant.hours)[0]} – {Object.keys(restaurant.hours)[1] || ""}</b>{" "}
-                · {Object.values(restaurant.hours)[0] || ""}
+                <b>{Object.keys(restaurant.hours)[0]} â€“ {Object.keys(restaurant.hours)[1] || ""}</b>{" "}
+                Â· {Object.values(restaurant.hours)[0] || ""}
               </span>
             )}
             {restaurant.address && (
               <span>
-                <b>{restaurant.address.split(",")[0]}</b> ·{" "}
+                <b>{restaurant.address.split(",")[0]}</b> Â·{" "}
                 {restaurant.address.split(",").slice(1).join(",").trim()}
               </span>
             )}
@@ -323,7 +323,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
           <div className={`${styles.wrap} ${styles.storyGrid}`}>
             <div className={`${styles.storyImg} ${styles.reveal}`}>
               <img
-                src={`https://source.unsplash.com/featured/800x600/?${restaurant.hero_image_keywords || "restaurant-interior"}`}
+                src={`https://loremflickr.com/800/600/${restaurant.hero_image_keywords || "restaurant-interior"}`}
                 alt={`${restaurant.name} interior`}
                 loading="lazy"
               />
@@ -369,7 +369,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <figure key={i} className={styles.reveal}>
                 <img
-                  src={`https://source.unsplash.com/featured/800x600/?${restaurant.hero_image_keywords || "food"},${i}`}
+                  src={`https://loremflickr.com/800/600/${restaurant.hero_image_keywords || "food"}?lock=${i}`}
                   alt={`${restaurant.name} gallery image ${i}`}
                   loading="lazy"
                 />
@@ -510,7 +510,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
               </div>
               <div className={styles.full}>
                 <label htmlFor="fNotes">Notes</label>
-                <textarea id="fNotes" name="notes" placeholder="Allergies, requests…" />
+                <textarea id="fNotes" name="notes" placeholder="Allergies, requestsâ€¦" />
               </div>
               <div className={styles.full}>
                 <button className={styles.btn} type="submit" style={{ width: "100%" }}>
@@ -521,7 +521,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
           ) : (
             <div className={`${styles.formConfirm} ${styles.reveal}`} role="status">
               <h3>Request received.</h3>
-              <p>Thank you — your table request has been noted. Our team will confirm by phone within one business day.</p>
+              <p>Thank you â€” your table request has been noted. Our team will confirm by phone within one business day.</p>
               <p style={{ marginTop: "0.8rem" }}>
                 Reference: <span className={styles.ref}>{confirmRef}</span>
               </p>
@@ -539,7 +539,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
                 {brandFirst} <span>{brandLast}</span>
               </p>
               <p style={{ marginTop: "1rem" }}>
-                {restaurant.cuisine && <>Fine dining · {restaurant.address?.split(",").pop()?.trim()}</>}
+                {restaurant.cuisine && <>Fine dining Â· {restaurant.address?.split(",").pop()?.trim()}</>}
               </p>
             </div>
             <div>
@@ -577,7 +577,7 @@ export default function Template5({ restaurant }: { restaurant: Restaurant }) {
             </div>
           </div>
           <p className={styles.footDisclaimer}>
-            Concept demo website prepared by Elo Studio — not the restaurant&apos;s official site. Prices and hours are to be confirmed with the restaurant.
+            Concept demo website prepared by Elo Studio â€” not the restaurant&apos;s official site. Prices and hours are to be confirmed with the restaurant.
           </p>
         </div>
       </footer>

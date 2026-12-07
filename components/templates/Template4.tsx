@@ -140,7 +140,7 @@ export default function Template4({ restaurant }: { restaurant: Restaurant }) {
       : `${restaurant.name} • ${restaurant.cuisine || "Great Food"} • Open Late •`;
 
   // Hero image
-  const heroSrc = `https://source.unsplash.com/featured/800x600/?${
+  const heroSrc = `https://loremflickr.com/800/600/${
     restaurant.hero_image_keywords || "restaurant,food"
   }`;
 
@@ -357,7 +357,7 @@ export default function Template4({ restaurant }: { restaurant: Restaurant }) {
             <div className={`${styles.wrap} ${styles.aboutGrid}`}>
               <div ref={addRevealRef} className={styles.reveal}>
                 <img
-                  src={`https://source.unsplash.com/featured/800x600/?${
+                  src={`https://loremflickr.com/800/600/${
                     restaurant.hero_image_keywords || "restaurant,interior"
                   }`}
                   alt={`${restaurant.name} interior`}

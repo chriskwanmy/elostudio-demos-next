@@ -70,7 +70,7 @@ export default function Template1({ restaurant }: { restaurant: Restaurant }) {
   };
 
   const heroSrc = restaurant.hero_image_keywords
-    ? `https://source.unsplash.com/featured/800x600/?${restaurant.hero_image_keywords}`
+    ? `https://loremflickr.com/800/600/${restaurant.hero_image_keywords}`
     : "";
 
   const brandParts = restaurant.name.split(" ");
